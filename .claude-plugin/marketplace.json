@@ -1,0 +1,13 @@
+{
+  "name": "doc-route",
+  "owner": { "name": "doc-route contributors" },
+  "metadata": { "description": "Agent docs that route reading by task." },
+  "plugins": [
+    {
+      "name": "doc-route",
+      "source": "./",
+      "description": "Templates and rules to scaffold or retrofit AGENTS.md / CLAUDE.md docs so each task reads only what it needs.",
+      "version": "0.1.0"
+    }
+  ]
+}

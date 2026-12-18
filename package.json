@@ -1,0 +1,16 @@
+{
+  "name": "doc-route",
+  "version": "0.1.0",
+  "description": "Templates and rules for agent docs (AGENTS.md, CLAUDE.md) that route reading by task.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node skills/doc-route/scripts/check-links.mjs --root . --exclude tests/fixtures --exclude skills/doc-route/templates",
+    "budget": "node skills/doc-route/scripts/measure.mjs skills/doc-route/SKILL.md AGENTS.md skills/doc-route/templates/AGENTS.root.md skills/doc-route/templates/AGENTS.scope.md --max-lines 150 && node skills/doc-route/scripts/measure.mjs skills/doc-route/templates/checklist.md --max-chars 2000"
+  }
+}
