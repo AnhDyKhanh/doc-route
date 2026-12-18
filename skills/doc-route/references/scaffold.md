@@ -13,7 +13,25 @@ Find these in the repo. Ask the user only for what the repo cannot tell you:
 
 ## 2. Propose the tree and wait for approval
 
-Default layout. Adapt folder names to the repo's existing conventions:
+### Choose the smallest profile that fits
+
+| Profile | Signs | Agent docs to create |
+|---|---|---|
+| Small, one scope | One stack, one build file, a few task types | Root `AGENTS.md` with a routing table, plus `CLAUDE.md`. Add one routed doc only when rules no longer fit the budget. Checklists only for tasks that need registration steps. |
+| Medium, one scope | One stack, several feature areas, recurring multi-step tasks | Root `AGENTS.md` and `CLAUDE.md`, routed docs in `docs/agents/` (one per topic), and checklists for the frequent tasks |
+| Monorepo, several scopes | Several stacks or owners, a shared contract | Root `AGENTS.md` (scope map, precedence, shared rules), plus `AGENTS.md` and `CLAUDE.md` per scope, routed docs per scope, a shared contract doc, and checklists per scope |
+
+Never propose a tree larger than the repo needs. Each file you add must be read by at least one routing row. Otherwise drop it. See the filled `examples/minimal/` and `examples/monorepo/` in the doc-route repository.
+
+### Map to the layout the repo already has
+
+- If the repo already keeps docs somewhere (for example `docs/adr/`, `docs/conventions/` or a wiki folder), keep them where they are. Point routing rows at their headings, and add canonical homes and precedence. Do not rename or move folders just to match the default layout.
+- Add new routed docs next to the existing ones and follow their naming. Use `docs/agents/` only when the repo has no docs folder.
+- Existing ADRs and rationale docs are the human tier as they are. Link to them from rules; do not copy them.
+
+### Default layout (when nothing exists yet)
+
+Adapt folder names to the repo's existing conventions:
 
 ```text
 AGENTS.md                              # always-loaded: scope map, precedence, shared hard rules, task routing to scopes

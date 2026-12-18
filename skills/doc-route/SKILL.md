@@ -57,7 +57,7 @@ Measure with the scripts below. Report numbers as estimates.
 
 ## Scripts
 
-Node.js 18+ and no dependencies. Run them from this skill's folder (`scripts/`), passing paths from the target repo.
+Optional. The rules and templates work without them. They need Node.js 18+ and have no dependencies. Run them from this skill's folder (`scripts/`), passing paths from the target repo.
 
 ```bash
 # Budget of always-loaded files (fails with exit code 1 when over budget)
@@ -88,6 +88,21 @@ All templates are in [templates/](templates/). Copy them, replace every `<placeh
 | [routed-doc.md](templates/routed-doc.md) | Canonical rules for one topic, one heading per rule group |
 | [rule-entry.md](templates/rule-entry.md) | Compact format for a single rule |
 | [checklist.md](templates/checklist.md) | Frequent multi-step task |
+
+## Self-check before you report
+
+Go through every item. Fix what fails, or name it in the report:
+
+- [ ] Every routing row points to `doc.md#section` anchors or a checklist, not to whole long files.
+- [ ] No `<placeholder>` is left in the files you wrote: `grep -rn "<[a-z][^>]*>" --include=*.md`, ignoring HTML comments and real code.
+- [ ] Each rule is written once; every other mention is a one-line pointer.
+- [ ] A precedence section exists and names the known overrides.
+- [ ] Every checklist is under 2,000 characters (`measure.mjs --max-chars 2000`).
+- [ ] Always-loaded files are within budget (`measure.mjs --max-lines 150 --max-tokens 1500`).
+- [ ] `check-links.mjs` passes, or you list why it does not.
+- [ ] The tree is no bigger than the repo needs ([profiles](references/scaffold.md#choose-the-smallest-profile-that-fits)).
+- [ ] Every open decision (conflicts, doubtful facts, owners) is listed and nothing was decided for the user.
+- [ ] Without Node.js: say that measurements and link checks were not run, instead of estimating silently.
 
 ## Finish
 

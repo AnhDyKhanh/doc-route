@@ -66,7 +66,7 @@ Every root AGENTS.md states the order. The default:
 - Every folder with an `AGENTS.md` also has a `CLAUDE.md` whose first line is `@AGENTS.md`, so Claude Code loads the same rules. Claude-only notes may follow, kept short.
 - No project rule exists only in `CLAUDE.md`.
 - Personal preferences ("when I say X, look in Y") belong in personal memory or user-level config, not in the repo.
-- Which files a given harness loads automatically depends on the tool and version. After wiring, ask the user to confirm in a fresh session that the expected files were loaded.
+- Which files a harness loads automatically depends on the tool and its version. For example, Claude Code's docs say it reads `AGENTS.md` only when no `CLAUDE.md` exists, and they recommend a `CLAUDE.md` that imports `@AGENTS.md` ([memory docs](https://code.claude.com/docs/en/memory)). After wiring, ask the user to confirm in a fresh session that the expected files were loaded.
 
 ## R9. Task checklists
 

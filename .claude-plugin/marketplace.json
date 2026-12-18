@@ -1,6 +1,6 @@
 {
   "name": "doc-route",
-  "owner": { "name": "doc-route contributors" },
+  "owner": { "name": "AnhDyKhanh", "url": "https://github.com/AnhDyKhanh" },
   "metadata": { "description": "Agent docs that route reading by task." },
   "plugins": [
     {

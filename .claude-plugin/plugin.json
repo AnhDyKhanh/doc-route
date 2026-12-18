@@ -3,6 +3,9 @@
   "name": "doc-route",
   "version": "0.1.0",
   "description": "Templates and rules for agent docs (AGENTS.md, CLAUDE.md) that route reading by task: small always-loaded layer, task routing to doc sections, one canonical home per rule, declared precedence, task checklists, reference samples with known deviations, checked links and CLAUDE.md wired to AGENTS.md. Scaffold new repos or retrofit existing ones.",
+  "author": { "name": "AnhDyKhanh", "url": "https://github.com/AnhDyKhanh" },
+  "homepage": "https://github.com/AnhDyKhanh/doc-route",
+  "repository": "https://github.com/AnhDyKhanh/doc-route",
   "license": "MIT",
   "keywords": ["agents-md", "claude-md", "documentation", "context", "tokens", "routing", "scaffold", "retrofit", "skill"],
   "skills": ["./skills/doc-route"]

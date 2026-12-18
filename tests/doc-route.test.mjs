@@ -105,6 +105,29 @@ test("measure CLI: exit code 1 when over budget", () => {
     assert.equal(run("measure.mjs", [guide, "--max-chars", "100000"]).status, 0);
 });
 
+test("examples: links pass, budgets hold, no leftover placeholders", () => {
+    const examples = path.join(repoRoot, "examples");
+    const links = checkDocs({ root: examples });
+    assert.equal(links.errors + links.warnings, 0, JSON.stringify(links.issues, null, 2));
+
+    const alwaysLoaded = ["minimal/AGENTS.md", "monorepo/AGENTS.md", "monorepo/backend/AGENTS.md", "monorepo/web/AGENTS.md"];
+    const guides = measure(alwaysLoaded.map((f) => path.join(examples, f)), { budget: { maxLines: 150, maxTokens: 1500 } });
+    assert.ok(guides.withinBudget, JSON.stringify(guides.rows.map((r) => [r.target, r.over])));
+
+    const checklists = measure(
+        ["minimal/docs/agents/checklists", "monorepo/docs/agents/backend/checklists", "monorepo/docs/agents/web/checklists"].map((d) => path.join(examples, d)),
+        { budget: { maxChars: 2000 } },
+    );
+    assert.ok(checklists.rows.length >= 3);
+    assert.ok(checklists.withinBudget);
+
+    const all = measure([examples]).rows.map((r) => r.target);
+    for (const file of all) {
+        const text = readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+        assert.doesNotMatch(text, /<[A-Za-z][^>\n]*>/, `placeholder left in ${file}`);
+    }
+});
+
 test("the skill keeps its own budgets", () => {
     const lines = (file) => readFileSync(path.join(skillDir, file), "utf8").split(/\r?\n/).length;
     assert.ok(lines("SKILL.md") < 150, "SKILL.md must stay under 150 lines");
